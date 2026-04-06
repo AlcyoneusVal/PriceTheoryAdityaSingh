@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barriers to Entry — Price Theory Presentation</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #0b1120;
+        color: #fff;
+        overflow: hidden;
+        height: 100vh;
+        width: 100vw;
+        user-select: none;
+      }
+
+      .slideshow {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px 80px;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.5s ease,
+          visibility 0.5s ease;
+        background: linear-gradient(135deg, #0b1120 0%, #162035 100%);
+      }
+
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .slide-heading {
+        font-size: 2.6rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        color: #fff;
+        letter-spacing: -0.5px;
+      }
+
+      .gold {
+        color: #d4a843;
+      }
+
+      .underline-gold {
+        width: 80px;
+        height: 3px;
+        background: #d4a843;
+        margin-bottom: 32px;
+        border-radius: 2px;
+      }
+
+      .bullets {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .bullets li {
+        font-size: 1.15rem;
+        font-weight: 400;
+        color: #cbd5e1;
+        padding-left: 24px;
+        position: relative;
+        line-height: 1.6;
+      }
+
+      .bullets li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 8px;
+        height: 8px;
+        background: #d4a843;
+        border-radius: 50%;
+      }
+
+      .bullets li strong {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      /* Title Slide */
+      .title-slide {
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .title-slide .slide-heading {
+        font-size: 3.8rem;
+        margin-bottom: 8px;
+      }
+      .title-slide .underline-gold {
+        margin: 0 auto 24px;
+        width: 120px;
+      }
+
+      .title-slide .subtitle {
+        font-size: 1.3rem;
+        color: #94a3b8;
+        font-weight: 300;
+        margin-bottom: 48px;
+      }
+
+      .title-slide .label {
+        font-size: 0.85rem;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        color: #475569;
+      }
+
+      /* Three-Column */
+      .three-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 36px;
+        margin-top: 8px;
+      }
+
+      .col-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .col-card .icon {
+        font-size: 2rem;
+        margin-bottom: 4px;
+      }
+      .col-card h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #d4a843;
+      }
+
+      .col-card ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .col-card ul li {
+        font-size: 1rem;
+        color: #cbd5e1;
+        padding-left: 20px;
+        position: relative;
+        line-height: 1.5;
+      }
+
+      .col-card ul li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #d4a843;
+        font-weight: 700;
+      }
+
+      /* Diagram Slide */
+      .diagram-container {
+        display: flex;
+        gap: 44px;
+        align-items: center;
+        margin-top: 8px;
+      }
+
+      .diagram-svg-wrap {
+        flex-shrink: 0;
+        width: 540px;
+      }
+
+      .diagram-svg-wrap svg {
+        width: 100%;
+        height: auto;
+      }
+
+      .diagram-text {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .diagram-text .callout {
+        background: rgba(212, 168, 67, 0.1);
+        border-left: 3px solid #d4a843;
+        padding: 14px 18px;
+        border-radius: 0 10px 10px 0;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+        line-height: 1.6;
+      }
+
+      .diagram-text .callout strong {
+        color: #fff;
+      }
+
+      /* Pharma */
+      .pharma-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 8px;
+      }
+
+      .pharma-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        padding: 22px 28px;
+      }
+
+      .pharma-label {
+        font-weight: 700;
+        color: #d4a843;
+        min-width: 120px;
+        font-size: 1.05rem;
+        padding-top: 2px;
+      }
+
+      .pharma-desc {
+        color: #cbd5e1;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      .result-box {
+        margin-top: 12px;
+        background: rgba(212, 168, 67, 0.12);
+        border: 1px solid rgba(212, 168, 67, 0.3);
+        border-radius: 12px;
+        padding: 18px 28px;
+        font-size: 1.05rem;
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      /* Welfare */
+      .welfare-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        margin-top: 8px;
+      }
+
+      .welfare-card {
+        border-radius: 16px;
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .welfare-card.cost {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+
+      .welfare-card.benefit {
+        background: rgba(34, 197, 94, 0.08);
+        border: 1px solid rgba(34, 197, 94, 0.2);
+      }
+
+      .welfare-card h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .welfare-card.cost h3 {
+        color: #f87171;
+      }
+      .welfare-card.benefit h3 {
+        color: #4ade80;
+      }
+
+      .welfare-card ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .welfare-card ul li {
+        font-size: 1.05rem;
+        color: #cbd5e1;
+        padding-left: 20px;
+        position: relative;
+        line-height: 1.5;
+      }
+
+      .welfare-card.cost ul li::before {
+        content: "–";
+        position: absolute;
+        left: 0;
+        color: #f87171;
+        font-weight: 700;
+      }
+
+      .welfare-card.benefit ul li::before {
+        content: "+";
+        position: absolute;
+        left: 0;
+        color: #4ade80;
+        font-weight: 700;
+      }
+
+      .welfare-bottom {
+        margin-top: 20px;
+        text-align: center;
+        font-style: italic;
+        color: #d4a843;
+        font-size: 1.1rem;
+      }
+
+      /* Takeaways */
+      .takeaways {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-top: 8px;
+      }
+
+      .takeaway-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      .takeaway-num {
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: #d4a843;
+        line-height: 1;
+        min-width: 56px;
+        text-align: center;
+      }
+
+      .takeaway-text {
+        font-size: 1.2rem;
+        color: #cbd5e1;
+        line-height: 1.6;
+        padding-top: 6px;
+      }
+
+      .thank-you {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 1.1rem;
+        color: #64748b;
+        font-weight: 300;
+      }
+
+      /* Navigation */
+      .nav-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        background: rgba(11, 17, 32, 0.85);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+        z-index: 100;
+      }
+
+      .nav-bar .progress-dots {
+        display: flex;
+        gap: 10px;
+      }
+
+      .nav-bar .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #334155;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .nav-bar .dot.active {
+        background: #d4a843;
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 12px;
+      }
+
+      .nav-btn {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #fff;
+        padding: 8px 20px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-family: "Inter", sans-serif;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .nav-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .slide-counter {
+        font-size: 0.85rem;
+        color: #64748b;
+        min-width: 60px;
+        text-align: center;
+      }
+
+      .fs-btn {
+        position: fixed;
+        top: 20px;
+        right: 24px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #94a3b8;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-family: "Inter", sans-serif;
+        cursor: pointer;
+        z-index: 100;
+        transition: background 0.2s;
+      }
+
+      .fs-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+      }
+
+      /* Animations */
+      .slide.active .slide-heading {
+        animation: fadeUp 0.5s ease both;
+      }
+      .slide.active .underline-gold {
+        animation: fadeUp 0.5s 0.1s ease both;
+      }
+      .slide.active .bullets li,
+      .slide.active .col-card,
+      .slide.active .pharma-row,
+      .slide.active .welfare-card,
+      .slide.active .takeaway-item,
+      .slide.active .callout {
+        animation: fadeUp 0.5s ease both;
+      }
+
+      .slide.active .bullets li:nth-child(1),
+      .slide.active .col-card:nth-child(1) {
+        animation-delay: 0.15s;
+      }
+      .slide.active .bullets li:nth-child(2),
+      .slide.active .col-card:nth-child(2) {
+        animation-delay: 0.25s;
+      }
+      .slide.active .bullets li:nth-child(3),
+      .slide.active .col-card:nth-child(3) {
+        animation-delay: 0.35s;
+      }
+      .slide.active .bullets li:nth-child(4) {
+        animation-delay: 0.45s;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="fs-btn" onclick="toggleFS()">⛶ Fullscreen</button>
+
+    <div class="slideshow" id="slideshow">
+      <!-- SLIDE 1: TITLE -->
+      <div class="slide title-slide active" data-slide="0">
+        <h1 class="slide-heading">
+          Barriers to <span class="gold">Entry</span>
+        </h1>
+        <div class="underline-gold"></div>
+        <p class="subtitle">Price Theory — 5-Minute Presentation</p>
+        <p class="label">Economics</p>
+      </div>
+
+      <!-- SLIDE 2: DEFINITION -->
+      <div class="slide" data-slide="1">
+        <h2 class="slide-heading">
+          What Are Barriers to <span class="gold">Entry</span>?
+        </h2>
+        <div class="underline-gold"></div>
+        <ul class="bullets">
+          <li>
+            Any <strong>cost, condition, or obstacle</strong> that makes it
+            difficult for a new firm to enter a market and compete with
+            incumbents
+          </li>
+          <li>
+            <strong>Free entry</strong> is the mechanism that drives long-run
+            economic profit to zero in perfect competition
+          </li>
+          <li>
+            Barriers <strong>break that mechanism</strong> — incumbents keep
+            earning positive economic profit
+          </li>
+          <li>
+            Result: prices stay <strong>above minimum average cost</strong>,
+            market shifts toward monopoly / oligopoly
+          </li>
+        </ul>
+      </div>
+
+      <!-- SLIDE 3: THREE CATEGORIES -->
+      <div class="slide" data-slide="2">
+        <h2 class="slide-heading">
+          Three Categories of <span class="gold">Barriers</span>
+        </h2>
+        <div class="underline-gold"></div>
+        <div class="three-cols">
+          <div class="col-card">
+            <div class="icon">⚙️</div>
+            <h3>Structural / Technological</h3>
+            <ul>
+              <li>
+                <strong>Economies of scale</strong> — avg cost falls with output
+              </li>
+              <li><strong>Sunk costs</strong> — unrecoverable if you exit</li>
+              <li><strong>Network effects</strong> — value rises with users</li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <div class="icon">♟️</div>
+            <h3>Strategic / Incumbent</h3>
+            <ul>
+              <li>
+                <strong>Limit pricing</strong> — price just low enough to deter
+              </li>
+              <li><strong>Excess capacity</strong> — threat to flood market</li>
+              <li>
+                <strong>Heavy advertising</strong> — raises entrant's cost
+              </li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <div class="icon">🏛️</div>
+            <h3>Legal / Regulatory</h3>
+            <ul>
+              <li><strong>Patents</strong> — temporary legal monopoly</li>
+              <li>
+                <strong>Licenses &amp; permits</strong> — regulatory approval
+              </li>
+              <li>
+                <strong>Exclusive franchises</strong> — sole right to serve
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: CORRECTED DIAGRAM -->
+      <div class="slide" data-slide="3">
+        <h2 class="slide-heading">
+          Long-Run Equilibrium:
+          <span class="gold">Free Entry vs. Barriers</span>
+        </h2>
+        <div class="underline-gold"></div>
+        <div class="diagram-container">
+          <div class="diagram-svg-wrap">
+            <svg viewBox="0 0 580 400" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background -->
+              <rect
+                x="0"
+                y="0"
+                width="580"
+                height="400"
+                rx="12"
+                fill="rgba(255,255,255,0.03)"
+                stroke="rgba(255,255,255,0.08)"
+                stroke-width="1"
+              />
+
+              <!-- ═══ AXES ═══ -->
+              <line
+                x1="80"
+                y1="25"
+                x2="80"
+                y2="340"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+              <line
+                x1="80"
+                y1="340"
+                x2="530"
+                y2="340"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+              <polygon points="80,23 76,33 84,33" fill="#64748b" />
+              <polygon points="532,340 522,336 522,344" fill="#64748b" />
+              <text
+                x="26"
+                y="185"
+                fill="#94a3b8"
+                font-size="13"
+                transform="rotate(-90,26,185)"
+                text-anchor="middle"
+                font-family="Inter, sans-serif"
+              >
+                Price ($)
+              </text>
+              <text
+                x="305"
+                y="375"
+                fill="#94a3b8"
+                font-size="13"
+                text-anchor="middle"
+                font-family="Inter, sans-serif"
+              >
+                Quantity
+              </text>
+
+              <!-- ═══ PROFIT RECTANGLE (behind curves) ═══ -->
+              <rect
+                x="80"
+                y="130"
+                width="260"
+                height="60"
+                fill="rgba(212,168,67,0.18)"
+                stroke="none"
+              />
+              <text
+                x="210"
+                y="165"
+                fill="#d4a843"
+                font-size="12"
+                font-family="Inter, sans-serif"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                Economic Profit
+              </text>
+
+              <!-- ═══ ATC (U-shaped) ═══ -->
+              <!-- Min at (240, 240). At q_B (x=340) → y ≈ 189. -->
+              <path
+                d="M 105 55 Q 170 300, 240 240 Q 340 165, 490 170"
+                fill="none"
+                stroke="#60a5fa"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <text
+                x="496"
+                y="168"
+                fill="#60a5fa"
+                font-size="14"
+                font-family="Inter, sans-serif"
+                font-weight="700"
+              >
+                ATC
+              </text>
+
+              <!-- ═══ MC ═══ -->
+              <!-- FIX #1: Control point changed from 170 → 176 so MC       -->
+              <!-- passes precisely through (340, 130) where P_B = MC = q_B  -->
+              <path
+                d="M 135 315 Q 200 255, 240 240 Q 310 176, 400 50"
+                fill="none"
+                stroke="#a78bfa"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <text
+                x="406"
+                y="46"
+                fill="#a78bfa"
+                font-size="14"
+                font-family="Inter, sans-serif"
+                font-weight="700"
+              >
+                MC
+              </text>
+
+              <!-- ═══ HORIZONTAL PRICE LINES ═══ -->
+              <!-- P* = min ATC (green) -->
+              <line
+                x1="80"
+                y1="240"
+                x2="510"
+                y2="240"
+                stroke="#4ade80"
+                stroke-width="1.5"
+                stroke-dasharray="8,5"
+              />
+
+              <!-- P_B (red) -->
+              <line
+                x1="80"
+                y1="130"
+                x2="510"
+                y2="130"
+                stroke="#f87171"
+                stroke-width="1.5"
+                stroke-dasharray="8,5"
+              />
+
+              <!-- ATC(q_B) reference (faint blue, only to q_B) -->
+              <line
+                x1="80"
+                y1="190"
+                x2="340"
+                y2="190"
+                stroke="#60a5fa"
+                stroke-width="1"
+                stroke-dasharray="4,4"
+                opacity="0.4"
+              />
+
+              <!-- ═══ VERTICAL DROP-LINES ═══ -->
+              <!-- q* -->
+              <line
+                x1="240"
+                y1="240"
+                x2="240"
+                y2="340"
+                stroke="#4ade80"
+                stroke-width="1"
+                stroke-dasharray="4,4"
+              />
+              <text
+                x="240"
+                y="358"
+                fill="#4ade80"
+                font-size="12"
+                font-family="Inter, sans-serif"
+                text-anchor="middle"
+                font-weight="600"
+              >
+                q*
+              </text>
+
+              <!-- q_B -->
+              <line
+                x1="340"
+                y1="130"
+                x2="340"
+                y2="340"
+                stroke="#f87171"
+                stroke-width="1"
+                stroke-dasharray="4,4"
+              />
+              <text
+                x="340"
+                y="358"
+                fill="#f87171"
+                font-size="12"
+                font-family="Inter, sans-serif"
+                text-anchor="middle"
+                font-weight="600"
+              >
+                q&#x42;
+              </text>
+
+              <!-- ═══ Y-AXIS TICKS + LABELS ═══ -->
+              <line
+                x1="73"
+                y1="130"
+                x2="80"
+                y2="130"
+                stroke="#f87171"
+                stroke-width="2"
+              />
+              <text
+                x="68"
+                y="134"
+                fill="#f87171"
+                font-size="11"
+                font-family="Inter, sans-serif"
+                text-anchor="end"
+                font-weight="600"
+              >
+                P&#x42;
+              </text>
+
+              <line
+                x1="73"
+                y1="190"
+                x2="80"
+                y2="190"
+                stroke="#60a5fa"
+                stroke-width="1.5"
+              />
+              <text
+                x="68"
+                y="194"
+                fill="#60a5fa"
+                font-size="10"
+                font-family="Inter, sans-serif"
+                text-anchor="end"
+              >
+                ATC(q&#x42;)
+              </text>
+
+              <line
+                x1="73"
+                y1="240"
+                x2="80"
+                y2="240"
+                stroke="#4ade80"
+                stroke-width="2"
+              />
+              <text
+                x="68"
+                y="244"
+                fill="#4ade80"
+                font-size="11"
+                font-family="Inter, sans-serif"
+                text-anchor="end"
+                font-weight="600"
+              >
+                P*
+              </text>
+
+              <!-- ═══ INTERSECTION DOTS ═══ -->
+              <!-- MC = ATC = P* (zero-profit point) -->
+              <circle
+                cx="240"
+                cy="240"
+                r="5"
+                fill="#fff"
+                stroke="#0b1120"
+                stroke-width="1.5"
+              />
+
+              <!-- MC = P_B at q_B -->
+              <circle
+                cx="340"
+                cy="130"
+                r="5"
+                fill="#f87171"
+                stroke="#0b1120"
+                stroke-width="1.5"
+              />
+
+              <!-- ATC at q_B -->
+              <circle
+                cx="340"
+                cy="190"
+                r="5"
+                fill="#60a5fa"
+                stroke="#0b1120"
+                stroke-width="1.5"
+              />
+
+              <!-- ═══ INLINE PRICE-LINE LABELS (right side) ═══ -->
+              <text
+                x="514"
+                y="127"
+                fill="#f87171"
+                font-size="11"
+                font-family="Inter, sans-serif"
+                font-weight="600"
+              >
+                P&#x42;
+              </text>
+              <text
+                x="514"
+                y="244"
+                fill="#4ade80"
+                font-size="11"
+                font-family="Inter, sans-serif"
+                font-weight="600"
+              >
+                P*
+              </text>
+            </svg>
+          </div>
+
+          <div class="diagram-text">
+            <!-- FIX #2: Callout now correctly distinguishes market-level    -->
+            <!-- entry story from firm-level cost diagram                    -->
+            <div class="callout">
+              <strong>Free entry (green):</strong> At the market level, new
+              firms enter and supply shifts right. For this price-taking firm,
+              the market price it faces falls until
+              <strong>P* = min ATC</strong> →
+              <strong>zero economic profit</strong>.
+            </div>
+            <div class="callout">
+              <strong>With barriers (red):</strong> Entry is blocked → market
+              supply stays put → the firm still faces a high price
+              <strong>P&#x42; &gt; ATC(q&#x42;)</strong>. It produces
+              <strong>q&#x42;</strong> (where P&#x42; = MC) and earns
+              <strong>persistent profit</strong> = gold rectangle.
+            </div>
+            <div class="callout">
+              💬 <strong>Ask the class:</strong> "If we removed all barriers
+              overnight, what happens to market price and this firm's profit
+              rectangle?"
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: PHARMA EXAMPLE -->
+      <div class="slide" data-slide="4">
+        <h2 class="slide-heading">
+          Example: <span class="gold">Pharmaceuticals</span> 💊
+        </h2>
+        <div class="underline-gold"></div>
+        <div class="pharma-rows">
+          <div class="pharma-row">
+            <div class="pharma-label">Structural</div>
+            <div class="pharma-desc">
+              Enormous R&amp;D spending, decade-long clinical trials — most of
+              it is a <strong>sunk cost</strong> if the drug fails.
+            </div>
+          </div>
+          <div class="pharma-row">
+            <div class="pharma-label">Legal</div>
+            <div class="pharma-desc">
+              <strong>Patents</strong> grant ~20 years of exclusivity from
+              filing — no generic competitor can legally produce the same
+              molecule.
+            </div>
+          </div>
+          <div class="pharma-row">
+            <div class="pharma-label">Strategic</div>
+            <div class="pharma-desc">
+              Heavy <strong>brand marketing</strong> to physicians &amp;
+              consumers — loyalty persists even after the patent expires.
+            </div>
+          </div>
+        </div>
+        <div class="result-box">
+          Result: Monopoly pricing during patent period → prices drop
+          dramatically when generics enter
+        </div>
+      </div>
+
+      <!-- SLIDE 6: WELFARE -->
+      <div class="slide" data-slide="5">
+        <h2 class="slide-heading">
+          Welfare <span class="gold">Trade-Off</span>
+        </h2>
+        <div class="underline-gold"></div>
+        <div class="welfare-grid">
+          <div class="welfare-card cost">
+            <h3>⬇ The Cost</h3>
+            <ul>
+              <li>Higher prices, lower output</li>
+              <li><strong>Deadweight loss</strong> (welfare triangle)</li>
+              <li>Consumer surplus reduced</li>
+            </ul>
+          </div>
+          <div class="welfare-card benefit">
+            <h3>⬆ The Benefit</h3>
+            <ul>
+              <li>Incentivizes costly <strong>innovation</strong></li>
+              <li>Rewards risky R&amp;D investment</li>
+              <li>Long-run consumer gains from new products</li>
+            </ul>
+          </div>
+        </div>
+        <p class="welfare-bottom">
+          Policy question: How much protection is the right amount?
+        </p>
+      </div>
+
+      <!-- SLIDE 7: TAKEAWAYS -->
+      <div class="slide" data-slide="6">
+        <h2 class="slide-heading">Key <span class="gold">Takeaways</span></h2>
+        <div class="underline-gold"></div>
+        <div class="takeaways">
+          <div class="takeaway-item">
+            <div class="takeaway-num">1</div>
+            <div class="takeaway-text">
+              Barriers to entry are
+              <strong>why long-run economic profit can persist</strong> — they
+              block the entry mechanism that drives profit to zero in perfect
+              competition.
+            </div>
+          </div>
+          <div class="takeaway-item">
+            <div class="takeaway-num">2</div>
+            <div class="takeaway-text">
+              <strong>Three flavors:</strong> structural, strategic, and legal —
+              real industries often have all three at once.
+            </div>
+          </div>
+          <div class="takeaway-item">
+            <div class="takeaway-num">3</div>
+            <div class="takeaway-text">
+              There's a <strong>trade-off</strong> — barriers create market
+              power &amp; deadweight loss, but can also incentivize innovation.
+            </div>
+          </div>
+        </div>
+        <p class="thank-you">Thank you!</p>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-bar">
+      <div class="progress-dots" id="dots"></div>
+      <span class="slide-counter" id="counter">1 / 7</span>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="go(-1)">← Prev</button>
+        <button class="nav-btn" onclick="go(1)">Next →</button>
+      </div>
+    </div>
+
+    <script>
+      let current = 0;
+      const slides = document.querySelectorAll(".slide");
+      const total = slides.length;
+      const dotsEl = document.getElementById("dots");
+      const counter = document.getElementById("counter");
+
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("div");
+        d.className = "dot" + (i === 0 ? " active" : "");
+        d.onclick = () => goTo(i);
+        dotsEl.appendChild(d);
+      }
+
+      function goTo(n) {
+        slides[current].classList.remove("active");
+        dotsEl.children[current].classList.remove("active");
+        current = n;
+        slides[current].classList.add("active");
+        dotsEl.children[current].classList.add("active");
+        counter.textContent = current + 1 + " / " + total;
+      }
+
+      function go(dir) {
+        let next = current + dir;
+        if (next < 0) next = 0;
+        if (next >= total) next = total - 1;
+        goTo(next);
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          go(1);
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          go(-1);
+        }
+        if (e.key === "f" || e.key === "F") toggleFS();
+      });
+
+      function toggleFS() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      }
+    </script>
+  </body>
+</html>
