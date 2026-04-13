@@ -683,7 +683,6 @@
               </text>
 
               <!-- ═══ ATC (U-shaped) ═══ -->
-              <!-- Min at (240, 240). At q_B (x=340) → y ≈ 189. -->
               <path
                 d="M 105 55 Q 170 300, 240 240 Q 340 165, 490 170"
                 fill="none"
@@ -703,8 +702,6 @@
               </text>
 
               <!-- ═══ MC ═══ -->
-              <!-- FIX #1: Control point changed from 170 → 176 so MC       -->
-              <!-- passes precisely through (340, 130) where P_B = MC = q_B  -->
               <path
                 d="M 135 315 Q 200 255, 240 240 Q 310 176, 400 50"
                 fill="none"
@@ -724,7 +721,6 @@
               </text>
 
               <!-- ═══ HORIZONTAL PRICE LINES ═══ -->
-              <!-- P* = min ATC (green) -->
               <line
                 x1="80"
                 y1="240"
@@ -735,7 +731,6 @@
                 stroke-dasharray="8,5"
               />
 
-              <!-- P_B (red) -->
               <line
                 x1="80"
                 y1="130"
@@ -746,7 +741,6 @@
                 stroke-dasharray="8,5"
               />
 
-              <!-- ATC(q_B) reference (faint blue, only to q_B) -->
               <line
                 x1="80"
                 y1="190"
@@ -759,7 +753,6 @@
               />
 
               <!-- ═══ VERTICAL DROP-LINES ═══ -->
-              <!-- q* -->
               <line
                 x1="240"
                 y1="240"
@@ -781,7 +774,6 @@
                 q*
               </text>
 
-              <!-- q_B -->
               <line
                 x1="340"
                 y1="130"
@@ -864,7 +856,6 @@
               </text>
 
               <!-- ═══ INTERSECTION DOTS ═══ -->
-              <!-- MC = ATC = P* (zero-profit point) -->
               <circle
                 cx="240"
                 cy="240"
@@ -874,7 +865,6 @@
                 stroke-width="1.5"
               />
 
-              <!-- MC = P_B at q_B -->
               <circle
                 cx="340"
                 cy="130"
@@ -884,7 +874,6 @@
                 stroke-width="1.5"
               />
 
-              <!-- ATC at q_B -->
               <circle
                 cx="340"
                 cy="190"
@@ -919,8 +908,6 @@
           </div>
 
           <div class="diagram-text">
-            <!-- FIX #2: Callout now correctly distinguishes market-level    -->
-            <!-- entry story from firm-level cost diagram                    -->
             <div class="callout">
               <strong>Free entry (green):</strong> At the market level, new
               firms enter and supply shifts right. For this price-taking firm,
@@ -1009,8 +996,370 @@
         </p>
       </div>
 
-      <!-- SLIDE 7: TAKEAWAYS -->
+      <!-- SLIDE 7: DEADWEIGHT LOSS & WELFARE GAIN -->
       <div class="slide" data-slide="6">
+        <h2 class="slide-heading">
+          <span class="gold">Deadweight Loss</span> &amp; Welfare Gain
+        </h2>
+        <div class="underline-gold"></div>
+        <div class="diagram-container">
+          <div class="diagram-svg-wrap">
+            <svg viewBox="0 0 580 400" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background -->
+              <rect
+                x="0"
+                y="0"
+                width="580"
+                height="400"
+                rx="12"
+                fill="rgba(255,255,255,0.03)"
+                stroke="rgba(255,255,255,0.08)"
+                stroke-width="1"
+              />
+
+              <!-- ═══ AXES ═══ -->
+              <line
+                x1="80"
+                y1="25"
+                x2="80"
+                y2="340"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+              <line
+                x1="80"
+                y1="340"
+                x2="530"
+                y2="340"
+                stroke="#64748b"
+                stroke-width="2"
+              />
+              <polygon points="80,23 76,33 84,33" fill="#64748b" />
+              <polygon points="532,340 522,336 522,344" fill="#64748b" />
+              <text
+                x="26"
+                y="185"
+                fill="#94a3b8"
+                font-size="13"
+                transform="rotate(-90,26,185)"
+                text-anchor="middle"
+                font-family="Inter, sans-serif"
+              >
+                Price ($)
+              </text>
+              <text
+                x="305"
+                y="375"
+                fill="#94a3b8"
+                font-size="13"
+                text-anchor="middle"
+                font-family="Inter, sans-serif"
+              >
+                Quantity
+              </text>
+
+              <!-- ═══ SURPLUS SHADING (behind curves) ═══ -->
+
+              <!-- Surplus transferred from consumers to incumbent (gold rectangle) -->
+              <rect
+                x="80"
+                y="128"
+                width="120"
+                height="62"
+                fill="rgba(212,168,67,0.18)"
+                stroke="none"
+              />
+              <text
+                x="140"
+                y="164"
+                fill="#d4a843"
+                font-size="10"
+                font-family="Inter, sans-serif"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                Surplus
+              </text>
+              <text
+                x="140"
+                y="177"
+                fill="#d4a843"
+                font-size="9"
+                font-family="Inter, sans-serif"
+                font-weight="400"
+                text-anchor="middle"
+              >
+                transfer
+              </text>
+
+              <!-- Deadweight Loss triangle -->
+              <polygon
+                points="200,128 290,190 200,252"
+                fill="rgba(239,68,68,0.30)"
+                stroke="#f87171"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <text
+                x="222"
+                y="186"
+                fill="#f87171"
+                font-size="14"
+                font-family="Inter, sans-serif"
+                font-weight="800"
+                text-anchor="middle"
+              >
+                DWL
+              </text>
+
+              <!-- ═══ DEMAND CURVE ═══ -->
+              <line
+                x1="100"
+                y1="60"
+                x2="480"
+                y2="320"
+                stroke="#60a5fa"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <text
+                x="488"
+                y="324"
+                fill="#60a5fa"
+                font-size="14"
+                font-family="Inter, sans-serif"
+                font-weight="700"
+              >
+                D
+              </text>
+
+              <!-- ═══ SUPPLY CURVE ═══ -->
+              <line
+                x1="100"
+                y1="320"
+                x2="480"
+                y2="60"
+                stroke="#4ade80"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <text
+                x="488"
+                y="56"
+                fill="#4ade80"
+                font-size="14"
+                font-family="Inter, sans-serif"
+                font-weight="700"
+              >
+                S
+              </text>
+
+              <!-- ═══ DASHED REFERENCE LINES ═══ -->
+              <!-- P* horizontal -->
+              <line
+                x1="80"
+                y1="190"
+                x2="290"
+                y2="190"
+                stroke="#94a3b8"
+                stroke-width="1"
+                stroke-dasharray="6,4"
+                opacity="0.5"
+              />
+              <!-- Q* vertical -->
+              <line
+                x1="290"
+                y1="190"
+                x2="290"
+                y2="340"
+                stroke="#94a3b8"
+                stroke-width="1"
+                stroke-dasharray="6,4"
+                opacity="0.5"
+              />
+
+              <!-- P_B horizontal -->
+              <line
+                x1="80"
+                y1="128"
+                x2="200"
+                y2="128"
+                stroke="#f87171"
+                stroke-width="1"
+                stroke-dasharray="6,4"
+                opacity="0.6"
+              />
+              <!-- Q_B vertical -->
+              <line
+                x1="200"
+                y1="128"
+                x2="200"
+                y2="340"
+                stroke="#f87171"
+                stroke-width="1"
+                stroke-dasharray="6,4"
+                opacity="0.6"
+              />
+
+              <!-- ═══ AXIS TICK LABELS ═══ -->
+              <!-- P_B -->
+              <line
+                x1="73"
+                y1="128"
+                x2="80"
+                y2="128"
+                stroke="#f87171"
+                stroke-width="2"
+              />
+              <text
+                x="68"
+                y="132"
+                fill="#f87171"
+                font-size="12"
+                font-family="Inter, sans-serif"
+                text-anchor="end"
+                font-weight="600"
+              >
+                P&#x42;
+              </text>
+
+              <!-- P* -->
+              <line
+                x1="73"
+                y1="190"
+                x2="80"
+                y2="190"
+                stroke="#4ade80"
+                stroke-width="2"
+              />
+              <text
+                x="68"
+                y="194"
+                fill="#4ade80"
+                font-size="12"
+                font-family="Inter, sans-serif"
+                text-anchor="end"
+                font-weight="600"
+              >
+                P*
+              </text>
+
+              <!-- Q_B -->
+              <text
+                x="200"
+                y="358"
+                fill="#f87171"
+                font-size="12"
+                font-family="Inter, sans-serif"
+                text-anchor="middle"
+                font-weight="600"
+              >
+                Q&#x42;
+              </text>
+
+              <!-- Q* -->
+              <text
+                x="290"
+                y="358"
+                fill="#4ade80"
+                font-size="12"
+                font-family="Inter, sans-serif"
+                text-anchor="middle"
+                font-weight="600"
+              >
+                Q*
+              </text>
+
+              <!-- ═══ KEY DOTS ═══ -->
+              <!-- Free-entry equilibrium (S ∩ D) -->
+              <circle
+                cx="290"
+                cy="190"
+                r="5"
+                fill="#fff"
+                stroke="#0b1120"
+                stroke-width="1.5"
+              />
+
+              <!-- Barriers price on demand at Q_B -->
+              <circle
+                cx="200"
+                cy="128"
+                r="5"
+                fill="#f87171"
+                stroke="#0b1120"
+                stroke-width="1.5"
+              />
+
+              <!-- Supply cost at Q_B -->
+              <circle
+                cx="200"
+                cy="252"
+                r="4"
+                fill="#4ade80"
+                stroke="#0b1120"
+                stroke-width="1.5"
+              />
+
+              <!-- ═══ LABEL ON CHART ═══ -->
+              <text
+                x="300"
+                y="182"
+                fill="#fff"
+                font-size="11"
+                font-family="Inter, sans-serif"
+                font-weight="600"
+              >
+                Free-entry
+              </text>
+              <text
+                x="300"
+                y="195"
+                fill="#fff"
+                font-size="11"
+                font-family="Inter, sans-serif"
+                font-weight="600"
+              >
+                outcome
+              </text>
+            </svg>
+          </div>
+
+          <div class="diagram-text">
+            <ul class="bullets">
+              <li>
+                <strong>Deadweight loss (DWL)</strong> is the net reduction in
+                total surplus when output is restricted below the free-entry
+                level — value that <strong>no one captures</strong>.
+              </li>
+              <li>
+                Barriers to entry restrict competition, letting incumbents
+                <strong>raise price to P&#x42;</strong> and
+                <strong>reduce output to Q&#x42;</strong>, creating the red DWL
+                triangle between the supply and demand curves.
+              </li>
+              <li>
+                The gold rectangle is <strong>surplus transferred</strong> from
+                consumers to the protected incumbent — a redistribution, not a
+                net social loss.
+              </li>
+              <li>
+                <strong>Welfare gain</strong> refers to dynamic benefits —
+                innovation, new products, quality improvements — enabled by
+                the profit incentive that barriers (e.g., patents) protect.
+              </li>
+              <li>
+                When dynamic gains <strong>exceed</strong> the static DWL,
+                barriers can be <strong>net-positive</strong> for society — the
+                core economic case for patent and IP systems.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 8: TAKEAWAYS -->
+      <div class="slide" data-slide="7">
         <h2 class="slide-heading">Key <span class="gold">Takeaways</span></h2>
         <div class="underline-gold"></div>
         <div class="takeaways">
@@ -1045,7 +1394,7 @@
     <!-- NAVIGATION -->
     <div class="nav-bar">
       <div class="progress-dots" id="dots"></div>
-      <span class="slide-counter" id="counter">1 / 7</span>
+      <span class="slide-counter" id="counter">1 / 8</span>
       <div class="nav-buttons">
         <button class="nav-btn" onclick="go(-1)">← Prev</button>
         <button class="nav-btn" onclick="go(1)">Next →</button>
